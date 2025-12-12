@@ -6,14 +6,17 @@
     <title>Pierserv - Gestão Integrada</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
             --primary-color: #003366;
             --secondary-bg: #f4f7f6;
+            --text-dark: #2c3e50;
+            --card-border: #eef2f7;
         }
 
-        body { font-family: 'Segoe UI', sans-serif; background-color: var(--secondary-bg); overflow-x: hidden; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--secondary-bg); overflow-x: hidden; color: #444; }
 
         /* Sidebar */
         #sidebar-wrapper {
@@ -21,55 +24,60 @@
             background-color: var(--primary-color); color: white; width: 15rem; position: fixed; z-index: 1000;
         }
         #sidebar-wrapper .sidebar-heading { padding: 1.5rem 1.25rem; font-size: 1.2rem; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.1); }
-        #sidebar-wrapper .list-group-item { background-color: transparent; color: rgba(255,255,255,0.7); border: none; cursor: pointer; }
+        #sidebar-wrapper .list-group-item { background-color: transparent; color: rgba(255,255,255,0.7); border: none; cursor: pointer; font-size: 0.95rem; }
         #sidebar-wrapper .list-group-item:hover, #sidebar-wrapper .list-group-item.active { background-color: rgba(255,255,255,0.1); color: white; border-left: 4px solid white; }
         
-        /* Destaque para o botão Fiscal no Menu */
-        .fiscal-menu-item { background-color: rgba(255, 193, 7, 0.2) !important; color: #ffc107 !important; border-left: 4px solid #ffc107 !important; margin-top: 20px; }
-        .fiscal-menu-item:hover { background-color: rgba(255, 193, 7, 0.4) !important; color: white !important; }
+        .fiscal-menu-item { background-color: rgba(255, 193, 7, 0.15) !important; color: #ffc107 !important; margin-top: 20px; font-weight: 600; }
+        .fiscal-menu-item:hover { background-color: rgba(255, 193, 7, 0.3) !important; color: white !important; }
 
-        #page-content-wrapper { margin-left: 15rem; width: 100%; padding: 20px; }
+        #page-content-wrapper { margin-left: 15rem; width: 100%; padding: 25px; }
 
         /* Helpers */
         .hidden { display: none !important; }
-        .section-title { font-size: 0.9rem; color: #6c757d; font-weight: 700; border-bottom: 1px solid #eee; padding-bottom: 5px; margin-bottom: 15px; margin-top: 10px; }
-        .card { border: none; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .card { border: 1px solid var(--card-border); border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.02); margin-bottom: 20px; background: white; }
         
-        /* STATUS BADGES */
+        /* MODERN UI - Visão Base */
+        .base-header-card { background: white; padding: 20px; border-radius: 10px; border-left: 5px solid var(--primary-color); margin-bottom: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+        .section-label { text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; color: #888; font-weight: 700; margin-bottom: 15px; display: block; }
+        
+        /* Stat Cards Modernos */
+        .stat-card { background: white; padding: 20px; border-radius: 10px; border: 1px solid #f0f0f0; height: 100%; position: relative; transition: transform 0.2s; }
+        .stat-card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-color: #ddd; }
+        .stat-icon { position: absolute; top: 15px; right: 15px; font-size: 1.5rem; color: #e9ecef; }
+        .stat-label { font-size: 0.8rem; color: #6c757d; font-weight: 600; text-transform: uppercase; margin-bottom: 5px; }
+        .stat-value { font-size: 1.4rem; font-weight: 700; color: var(--text-dark); }
+        .stat-sub { font-size: 0.75rem; color: #28a745; font-weight: 600; }
+
+        /* Card de Total em Destaque */
+        .total-card { background: linear-gradient(135deg, #003366 0%, #004080 100%); color: white; padding: 25px; border-radius: 12px; height: 100%; display: flex; flex-direction: column; justify-content: center; box-shadow: 0 8px 20px rgba(0,51,102,0.2); }
+        .total-label { font-size: 0.9rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+        .total-amount { font-size: 2.2rem; font-weight: 700; margin: 5px 0; }
+        .total-date { font-size: 0.85rem; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 20px; display: inline-block; width: fit-content; }
+
+        /* Cards de Info (Rodapé) */
+        .info-card { background: #f8f9fa; border-radius: 8px; padding: 15px; height: 100%; font-size: 0.9rem; border: 1px solid #e9ecef; }
+        .info-card h6 { color: var(--primary-color); font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+        .info-list li { margin-bottom: 8px; position: relative; padding-left: 15px; }
+        .info-list li::before { content: "•"; color: var(--primary-color); font-weight: bold; position: absolute; left: 0; }
+        .text-deadline { color: #dc3545; font-weight: 600; background: #fff5f5; padding: 2px 6px; border-radius: 4px; }
+
+        /* STATUS BADGES & TIMELINE */
         .status-badge { padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; display: inline-block; min-width: 110px; text-align: center; }
-        .st-vencer  { background-color: #dc3545; color: #fff; } 
-        .st-revisao { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; } 
-        .st-pendente { background-color: #fff3cd; color: #856404; } 
-        .st-base    { background-color: #cce5ff; color: #004085; } 
-        .st-ok      { background-color: #d4edda; color: #155724; } 
-
-        /* KPI Box */
-        .kpi-box {
-            background: white; padding: 20px; border-radius: 8px; border-left: 5px solid var(--primary-color);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.2s;
-        }
-        .kpi-box:hover { transform: translateY(-2px); }
+        .st-vencer { background-color: #dc3545; color: #fff; } .st-revisao { background-color: #f8d7da; color: #721c24; } .st-pendente { background-color: #fff3cd; color: #856404; } .st-base { background-color: #cce5ff; color: #004085; } .st-ok { background-color: #d4edda; color: #155724; } 
+        
+        .kpi-box { background: white; padding: 20px; border-radius: 8px; border-left: 5px solid var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
         .kpi-box h3 { margin: 0; font-weight: 800; color: #333; font-size: 2rem; }
-        .kpi-box span { color: #777; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
 
-        /* TIMELINE */
+        /* Timeline */
         .timeline-wrapper { position: relative; padding: 20px 0; margin-bottom: 30px; }
         .timeline-progress { position: absolute; top: 35px; left: 10%; width: 80%; height: 4px; background: #e9ecef; z-index: 1; }
         .timeline-items { display: flex; justify-content: space-between; position: relative; z-index: 2; }
         .timeline-step { text-align: center; width: 20%; cursor: default; }
-        .step-icon { width: 35px; height: 35px; border-radius: 50%; background: #e9ecef; color: #adb5bd; line-height: 35px; margin: 0 auto 10px; font-weight: bold; transition: all 0.3s; border: 2px solid white; box-shadow: 0 0 0 2px #e9ecef; }
-        .step-text { font-size: 0.8rem; font-weight: 600; color: #adb5bd; }
-        .timeline-step.active .step-icon { background: var(--primary-color); color: white; box-shadow: 0 0 0 3px rgba(0,51,102,0.2); }
-        .timeline-step.active .step-text { color: var(--primary-color); }
-        .timeline-step.done .step-icon { background: #198754; color: white; box-shadow: none; }
+        .step-icon { width: 35px; height: 35px; border-radius: 50%; background: #e9ecef; color: #adb5bd; line-height: 35px; margin: 0 auto 10px; font-weight: bold; border: 2px solid white; display: flex; align-items: center; justify-content: center; }
+        .timeline-step.active .step-icon { background: var(--primary-color); color: white; }
+        .timeline-step.done .step-icon { background: #198754; color: white; }
         .timeline-step.warning .step-icon { background: #dc3545; color: white; animation: pulse 2s infinite; cursor: pointer; }
-        .timeline-step.warning .step-text { color: #dc3545; }
         @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); } 100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); } }
-
-        /* LEGEND */
-        .legend-item { display: inline-flex; align-items: center; margin-right: 15px; font-size: 0.85rem; color: #666; }
-        .legend-dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; display: inline-block; }
-
     </style>
 </head>
 <body>
@@ -78,11 +86,11 @@
     <div id="sidebar-wrapper">
         <div class="sidebar-heading">PIERSERV</div>
         <div class="list-group list-group-flush">
-            <a class="list-group-item list-group-item-action" onclick="showList()"><i class="fas fa-home"></i> Início (Bases)</a>
-            <a class="list-group-item list-group-item-action">Produtos</a>
-            <a class="list-group-item list-group-item-action active" onclick="showList()">Faturamento Bases</a>
+            <a class="list-group-item list-group-item-action" onclick="showList()"><i class="fas fa-chart-pie me-2"></i> Início (Bases)</a>
+            <a class="list-group-item list-group-item-action"><i class="fas fa-boxes me-2"></i> Produtos</a>
+            <a class="list-group-item list-group-item-action active" onclick="showList()"><i class="fas fa-file-invoice-dollar me-2"></i> Faturamento</a>
             <a class="list-group-item list-group-item-action fiscal-menu-item" onclick="showFiscal()">
-                <i class="fas fa-file-invoice-dollar"></i> <strong>FISCAL / BAIXAR NFs</strong>
+                <i class="fas fa-download me-2"></i> CENTRAL FISCAL
             </a>
         </div>
     </div>
@@ -91,166 +99,242 @@
         
         <div id="view-list">
             <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="text-secondary mb-0">Gestão de Faturamento <small class="text-muted">| Dez/2025</small></h4>
                 
+                <div class="d-flex align-items-center gap-2">
+                    <h4 class="fw-bold text-dark mb-0">Gestão de Faturamento</h4>
+                    <span class="text-muted fw-normal mx-1">|</span>
+                    <select class="form-select form-select-sm fw-bold border-0 bg-white shadow-sm" style="width: auto; cursor: pointer;">
+                        <option selected value="Dez/25">Dezembro / 2025 (Atual)</option>
+                        <option value="Nov/25">Novembro / 2025</option>
+                        <option value="Out/25">Outubro / 2025</option>
+                        <option value="Set/25">Setembro / 2025</option>
+                    </select>
+                </div>
+
                 <div class="d-flex gap-2">
-                    <button class="btn btn-outline-dark" onclick="showFiscal()"><i class="fas fa-file-download"></i> Acesso Fiscal (Baixar NFs)</button>
+                    <button class="btn btn-outline-dark" onclick="showFiscal()"><i class="fas fa-file-download"></i> Fiscal</button>
                     <button class="btn btn-primary"><i class="fas fa-plus"></i> Nova Base</button>
                 </div>
             </div>
 
             <div class="row mb-4">
                 <div class="col-md-3"><div class="kpi-box" style="border-left-color: #0d6efd;"><h3 id="kpi-total">0</h3><span>Total de Bases</span></div></div>
-                <div class="col-md-3"><div class="kpi-box" style="border-left-color: #ffc107;"><h3 id="kpi-pendente">0</h3><span>Pendentes (Interno)</span></div></div>
-                <div class="col-md-3"><div class="kpi-box" style="border-left-color: #004085;"><h3 id="kpi-enviado">0</h3><span>Enviado / Aguardando</span></div></div>
+                <div class="col-md-3"><div class="kpi-box" style="border-left-color: #ffc107;"><h3 id="kpi-pendente">0</h3><span>Pendentes</span></div></div>
+                <div class="col-md-3"><div class="kpi-box" style="border-left-color: #004085;"><h3 id="kpi-enviado">0</h3><span>Aguardando Base</span></div></div>
                 <div class="col-md-3"><div class="kpi-box" style="border-left-color: #198754;"><h3 id="kpi-finalizado">0</h3><span>Finalizados</span></div></div>
             </div>
 
-            <div class="card mb-3 py-2 px-3">
-                <div class="d-flex flex-wrap align-items-center gap-3">
-                    <strong class="text-muted small me-2">Legenda Prioridade:</strong>
-                    <div class="legend-item"><span class="legend-dot" style="background: #dc3545;"></span> Próximo de Vencer</div>
-                    <div class="legend-item"><span class="legend-dot" style="background: #f8d7da; border: 1px solid #721c24;"></span> Revisão Solicitada</div>
-                    <div class="legend-item"><span class="legend-dot" style="background: #fff3cd; border: 1px solid #856404;"></span> Pendente (Pier)</div>
-                    <div class="legend-item"><span class="legend-dot" style="background: #cce5ff;"></span> Aguardando Base</div>
-                    <div class="legend-item"><span class="legend-dot" style="background: #d4edda;"></span> Finalizado</div>
-                </div>
-            </div>
-
-            <div class="card">
-                <div class="card-header d-flex justify-content-between align-items-center">
-                    <span>Lista de Bases Cadastradas</span>
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3 d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">Bases Cadastradas (Ordenadas por Prioridade)</span>
                     <div class="d-flex gap-2">
                         <select class="form-select form-select-sm" id="statusFilter" onchange="filterTable()" style="width: 200px;">
-                            <option value="">Todos os Status</option>
+                            <option value="">Status: Todos</option>
                             <option value="Próximo de Vencer">Próximo de Vencer</option>
-                            <option value="Revisão Solicitada">Revisão Solicitada</option>
                             <option value="Pendente">Pendente</option>
+                            <option value="Revisão Solicitada">Revisão Solicitada</option>
                             <option value="Aguardando Base">Aguardando Base</option>
                             <option value="Finalizado">Finalizado</option>
                         </select>
-                        <input type="text" class="form-control form-control-sm" id="searchInput" placeholder="Buscar base..." onkeyup="filterTable()">
+                        <input type="text" class="form-control form-control-sm" id="searchInput" placeholder="Buscar..." onkeyup="filterTable()">
                     </div>
                 </div>
                 <div class="card-body p-0">
                     <table class="table table-hover mb-0 align-middle">
-                        <thead class="table-light"><tr><th>Base</th><th>Responsável</th><th>Cidade/UF</th><th class="text-center">Status Atual</th><th class="text-end">Ação</th></tr></thead>
+                        <thead class="table-light"><tr><th class="ps-3">Base</th><th>Responsável</th><th>Local</th><th class="text-center">Status</th><th class="text-end pe-3">Ação</th></tr></thead>
                         <tbody id="basesTableBody"></tbody>
                     </table>
                 </div>
-                <div class="card-footer text-muted small text-end">Base de Dados: Dezembro/2025</div>
             </div>
         </div>
 
         <div id="view-detail" class="hidden">
             <div class="d-flex align-items-center mb-4">
-                <button class="btn btn-outline-secondary btn-sm me-3" onclick="showList()"><i class="fas fa-arrow-left"></i> Voltar para Lista</button>
-                <h4 class="mb-0 text-uppercase" id="detailTitle">BASE ARACAJU...</h4>
+                <button class="btn btn-light btn-sm me-3 border shadow-sm" onclick="showList()"><i class="fas fa-arrow-left"></i> Voltar</button>
+                <h4 class="mb-0 fw-bold" id="detailTitle">BASE ARACAJU...</h4>
             </div>
             
-            <div class="alert alert-info d-flex justify-content-between align-items-center p-2" role="alert">
-                <small><i class="fas fa-user-cog"></i> <strong>Modo Simulação:</strong></small>
-                <ul class="nav nav-pills nav-fill small" id="roleTab" role="tablist">
-                    <li class="nav-item"><button class="nav-link active py-1" id="tab-param-btn" data-bs-toggle="pill" data-bs-target="#tab-param">1. Parâmetros</button></li>
-                    <li class="nav-item"><button class="nav-link py-1" id="tab-interno-btn" data-bs-toggle="pill" data-bs-target="#tab-interno">2. Interno</button></li>
-                    <li class="nav-item"><button class="nav-link py-1" id="tab-base-btn" data-bs-toggle="pill" data-bs-target="#tab-base">3. Visão da Base</button></li>
-                </ul>
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-2 bg-light rounded">
+                    <ul class="nav nav-pills nav-fill" id="roleTab" role="tablist">
+                        <li class="nav-item"><button class="nav-link active rounded-pill" id="tab-param-btn" data-bs-toggle="pill" data-bs-target="#tab-param">1. Parâmetros</button></li>
+                        <li class="nav-item"><button class="nav-link rounded-pill" id="tab-interno-btn" data-bs-toggle="pill" data-bs-target="#tab-interno">2. Conferência Interna</button></li>
+                        <li class="nav-item"><button class="nav-link rounded-pill" id="tab-base-btn" data-bs-toggle="pill" data-bs-target="#tab-base">3. Aprovação (Base)</button></li>
+                    </ul>
+                </div>
             </div>
 
             <div class="tab-content" id="mainTabContent">
+                
                 <div class="tab-pane fade show active" id="tab-param">
-                    <div class="card">
-                        <div class="card-body">
-                            <div class="section-title">Dados Cadastrais</div>
-                            <div class="row mb-3"><div class="col-md-8"><label class="form-label">Nome da Base</label><input type="text" class="form-control bg-light" id="paramBaseName" readonly></div><div class="col-md-4"><label class="form-label">CNPJ</label><input type="text" class="form-control" value="00.000.000/0001-99"></div></div>
-                            <div class="section-title">Contatos</div>
-                            <div class="row mb-3"><div class="col-md-4"><label class="form-label">Responsável</label><input type="text" class="form-control" value="João Silva"></div><div class="col-md-4"><label class="form-label">E-mail</label><input type="email" class="form-control" value="joao.silva@base.com"></div><div class="col-md-4"><label class="form-label">Telefone</label><input type="tel" class="form-control" value="(11) 99999-9999"></div></div>
-                            <div class="section-title">Regras de Faturamento</div>
-                            <div class="row mb-3"><div class="col-md-3"><label class="form-label">Capacidade</label><input type="number" class="form-control" value="1200"></div><div class="col-md-3"><label class="form-label">Data Corte</label><input type="number" class="form-control" value="25"></div><div class="col-md-3"><label class="form-label">Limite NF</label><input type="date" class="form-control" value="2025-12-30"></div><div class="col-md-3"><label class="form-label">Notificação</label><input type="date" class="form-control" value="2025-12-28"></div></div>
-                            <div class="text-end"><button class="btn btn-primary">Salvar Parâmetros</button></div>
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold text-primary mb-3"><i class="fas fa-building me-2"></i>Dados Cadastrais</h6>
+                            <div class="row mb-4">
+                                <div class="col-md-8"><label class="form-label text-muted small fw-bold">NOME DA BASE</label><input type="text" class="form-control bg-light" id="paramBaseName" readonly></div>
+                                <div class="col-md-4"><label class="form-label text-muted small fw-bold">CNPJ</label><input type="text" class="form-control" value="00.000.000/0001-99"></div>
+                            </div>
+                            
+                            <h6 class="fw-bold text-primary mb-3"><i class="fas fa-cog me-2"></i>Regras de Faturamento</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-4"><label class="form-label text-muted small fw-bold">CAPACIDADE (PALLETS)</label><input type="number" class="form-control" value="1200"></div>
+                                <div class="col-md-4"><label class="form-label text-muted small fw-bold">SEGURO (% ESTOQUE)</label><input type="number" class="form-control" value="0.10" step="0.01"></div>
+                                <div class="col-md-4"><label class="form-label text-muted small fw-bold">DIA DE CORTE</label><input type="number" class="form-control" value="25"></div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6"><label class="form-label text-muted small fw-bold">PRAZO ENVIO (BOLETO/NF)</label><input type="date" class="form-control" value="2025-12-16"></div>
+                                <div class="col-md-6"><label class="form-label text-muted small fw-bold">VENCIMENTO PADRÃO</label><input type="date" class="form-control" value="2026-01-15"></div>
+                            </div>
+                            <div class="text-end mt-4"><button class="btn btn-primary px-4">Salvar Alterações</button></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="tab-pane fade" id="tab-interno">
-                    <div class="card mb-4"><div class="card-body pt-0"><h6 class="text-muted pt-3">Fluxo do Processo</h6><div class="timeline-wrapper"><div class="timeline-progress"></div><div class="timeline-items"><div class="timeline-step" id="step-pendente"><div class="step-icon"><i class="fas fa-file-invoice-dollar"></i></div><div class="step-text">Pendente (Pier)</div></div><div class="timeline-step" id="step-base"><div class="step-icon"><i class="fas fa-paper-plane"></i></div><div class="step-text">Aguardando Base</div></div><div class="timeline-step" id="step-revisao" onclick="showRevDetailsIfActive()"><div class="step-icon"><i class="fas fa-exclamation"></i></div><div class="step-text">Revisão Solicitada</div></div><div class="timeline-step" id="step-final"><div class="step-icon"><i class="fas fa-check"></i></div><div class="step-text">Finalizado</div></div></div></div></div></div>
-                    <div class="row mb-3"><div class="col-md-4"><div class="card text-center p-3 bg-light"><small>Mês Anterior (Nov)</small><h5 class="text-muted mb-0">49 Pallets</h5><strong class="text-muted">R$ 50.000,00</strong></div></div><div class="col-md-4"><div class="card text-center p-3 border-success text-success bg-white"><small>Saldo Atual (Dez)</small><h5 class="mb-0" id="kpiPallets">150 Pallets</h5><strong>Calculado Automático</strong></div></div><div class="col-md-4"><div class="card text-center p-3 border-primary text-primary bg-white"><small>A Faturar</small><h4 id="kpiValue">R$ 5.245,00</h4></div></div></div>
-                    <div class="card"><div class="card-header d-flex justify-content-between align-items-center"><span>Analítico Detalhado</span><button class="btn btn-sm btn-success" onclick="exportExcel()"><i class="fas fa-file-excel"></i> Baixar Analítico (3 Abas)</button></div><div class="card-body"><div class="alert alert-danger d-none" id="revNoteInternal"><h5><i class="fas fa-exclamation-triangle"></i> Atenção: Motivo da Revisão</h5><p class="mb-0" id="revTextInternal"></p></div><table class="table table-sm align-middle"><thead class="table-light"><tr><th>Cliente</th><th>Qtd</th><th>Valor Unit.</th><th>Total</th></tr></thead><tbody id="billingBody"></tbody></table><div class="text-end mt-3"><button class="btn btn-primary" onclick="sendToBase()"><i class="fas fa-paper-plane"></i> Aprovar e Enviar para Base</button></div></div></div>
+                    <div class="card mb-4 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="text-muted text-center mb-3 small fw-bold uppercase">Status do Processo</h6>
+                            <div class="timeline-wrapper pt-0">
+                                <div class="timeline-progress"></div>
+                                <div class="timeline-items">
+                                    <div class="timeline-step" id="step-pendente"><div class="step-icon">1</div><div class="step-text">Pendente</div></div>
+                                    <div class="timeline-step" id="step-base"><div class="step-icon">2</div><div class="step-text">Na Base</div></div>
+                                    <div class="timeline-step" id="step-revisao" onclick="showRevDetailsIfActive()"><div class="step-icon">!</div><div class="step-text">Revisão</div></div>
+                                    <div class="timeline-step" id="step-final"><div class="step-icon"><i class="fas fa-check"></i></div><div class="step-text">Finalizado</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-danger shadow-sm d-none mb-4" id="revNoteInternal">
+                        <div class="d-flex align-items-center"><i class="fas fa-exclamation-circle fa-2x me-3"></i><div><h6 class="mb-0 fw-bold">Revisão Solicitada pela Base</h6><p class="mb-0 small" id="revTextInternal"></p></div></div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-4"><div class="card h-100 bg-light border-0"><div class="card-body text-center"><small class="text-uppercase fw-bold text-muted">Mês Anterior (Nov)</small><h5 class="mb-0 mt-2">49 Pallets</h5><div class="fw-bold text-secondary">R$ 50.000,00</div></div></div></div>
+                        <div class="col-md-4"><div class="card h-100 border-success text-success bg-white"><div class="card-body text-center"><small class="text-uppercase fw-bold">Mês Vigente (Dez)</small><h5 class="mb-0 mt-2" id="kpiPallets">150 Pallets</h5><div class="small">Calculado Automático</div></div></div></div>
+                        <div class="col-md-4"><div class="card h-100 border-primary text-primary bg-white"><div class="card-body text-center"><small class="text-uppercase fw-bold">A Faturar</small><h4 class="mb-0 mt-2" id="kpiValue">R$ 5.245,00</h4></div></div></div>
+                    </div>
+
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-white py-3 d-flex justify-content-between">
+                            <span class="fw-bold">Detalhamento por Cliente (Analítico)</span>
+                            <button class="btn btn-sm btn-success" onclick="exportExcel()"><i class="fas fa-file-excel"></i> Exportar 3 Abas</button>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light"><tr><th>Cliente</th><th>Qtd Pallets</th><th>Valor Unit.</th><th>Total</th></tr></thead>
+                                <tbody id="billingBody"></tbody>
+                            </table>
+                            <div class="text-end mt-4">
+                                <button class="btn btn-primary px-4" onclick="sendToBase()"><i class="fas fa-paper-plane me-2"></i> Aprovar e Enviar para Base</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="tab-pane fade" id="tab-base">
-                    <div class="alert alert-primary"><i class="fas fa-eye"></i> Visualizando como: <strong>Responsável da Base</strong></div>
-                    <div class="card bg-white mb-3"><div class="card-body d-flex justify-content-between align-items-center"><div><h5 class="mb-0">Faturamento Dez/2025</h5><small class="text-muted">Analise os valores abaixo.</small></div><h3 class="text-primary mb-0" id="baseTotalDisplay">R$ 5.245,00</h3></div></div>
-                    <div class="card mb-3"><div class="card-body p-0"><div class="p-2 text-end border-bottom bg-light"><button class="btn btn-success btn-sm" onclick="exportExcel()"><i class="fas fa-file-excel"></i> Baixar Relatório Detalhado</button></div><table class="table table-striped mb-0"><thead class="table-light"><tr><th>Cliente</th><th>Pallets</th><th>Total</th></tr></thead><tbody id="baseViewBody"></tbody></table></div></div>
-                    <div class="d-flex gap-2" id="baseButtons"><button class="btn btn-success flex-grow-1" onclick="openApproveModal()"><i class="fas fa-check"></i> Aprovar e Anexar NF</button><button class="btn btn-warning flex-grow-1" onclick="openRevModal()"><i class="fas fa-undo"></i> Solicitar Revisão</button></div>
-                    <div id="finalMsg" class="alert alert-success mt-3 d-none"><h4><i class="fas fa-check-circle"></i> Enviado!</h4>Nota Fiscal anexada. Processo concluído e disponível para o Fiscal.</div>
+                    
+                    <div class="alert alert-primary shadow-sm border-0 mb-4 d-flex align-items-center">
+                        <i class="fas fa-user-shield fa-lg me-3"></i>
+                        <div><strong>Área da Base:</strong> Verifique os valores abaixo. Se estiverem corretos, anexe a NF para finalizar.</div>
+                    </div>
+
+                    <div class="base-header-card d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="text-muted small fw-bold">IDENTIFICAÇÃO</div>
+                            <h2 class="fw-bold text-dark mb-0" id="reportBaseName">BASE BRASILIA FLX</h2>
+                            <span class="text-muted">FLX LOGISTICA E DISTRIBUICAO LTDA</span>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-light text-dark border p-2 mb-1">CÓD: 5173015</span><br>
+                            <span class="badge bg-light text-dark border p-2">CNPJ: 00.000.000/0001-99</span>
+                        </div>
+                    </div>
+
+                    <span class="section-label d-flex justify-content-between align-items-center">
+                        <span>1. Indicadores de Movimentação</span>
+                        <button class="btn btn-sm btn-success" onclick="exportExcel()"><i class="fas fa-file-excel me-2"></i> Baixar Analítico (3 Abas)</button>
+                    </span>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3"><div class="stat-card"><i class="fas fa-dolly stat-icon"></i><div class="stat-label">M³ Recebido</div><div class="stat-value">64,457</div><div class="stat-sub text-success"><i class="fas fa-arrow-up"></i> +12%</div></div></div>
+                        <div class="col-md-3"><div class="stat-card"><i class="fas fa-cubes stat-icon"></i><div class="stat-label">M³ Armazenado</div><div class="stat-value">109,517</div></div></div>
+                        <div class="col-md-3"><div class="stat-card"><i class="fas fa-th stat-icon"></i><div class="stat-label">Qtde Pallets</div><div class="stat-value">76</div></div></div>
+                        <div class="col-md-3"><div class="stat-card"><i class="fas fa-hand-holding-usd stat-icon"></i><div class="stat-label">Valor Estoque</div><div class="stat-value text-primary">R$ 1.14M</div></div></div>
+                    </div>
+
+                    <span class="section-label">2. Detalhamento da Cobrança</span>
+                    <div class="row g-3 mb-4 align-items-stretch">
+                        <div class="col-md-8">
+                            <div class="row g-3 h-100">
+                                <div class="col-md-6"><div class="stat-card"><div class="stat-label">Armazenagem</div><div class="stat-value">R$ 5.475,84</div></div></div>
+                                <div class="col-md-6"><div class="stat-card"><div class="stat-label">Seguro (0.10%)</div><div class="stat-value">R$ 1.145,24</div></div></div>
+                                <div class="col-md-6"><div class="stat-card"><div class="stat-label">M³ Expedido</div><div class="stat-value">R$ 270,55</div></div></div>
+                                <div class="col-md-6"><div class="stat-card"><div class="stat-label">M³ Recebido</div><div class="stat-value">R$ 644,57</div></div></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="total-card">
+                                <div class="total-label">Valor Total Faturamento</div>
+                                <div class="total-amount">R$ 7.536,20</div>
+                                <div class="mt-auto"><div class="total-date"><i class="far fa-calendar-alt me-1"></i> Vencto: 15/01/2026</div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6"><div class="info-card"><h6><i class="fas fa-file-invoice"></i> Dados para Emissão de Nota</h6><div class="text-muted"><strong>Razão Social:</strong> PS LOGISTICA<br><strong>CNPJ:</strong> 13.203.571/0001-75<br><strong>E-mail:</strong> fiscal@pierserv.com.br</div></div></div>
+                        <div class="col-md-6"><div class="info-card" style="background-color: #fff9f9; border-color: #ffeeba;"><h6 class="text-danger"><i class="fas fa-exclamation-triangle"></i> Prazos</h6><ul class="list-unstyled info-list text-muted"><li>Divergências até: <span class="text-deadline">15/12/2025</span></li><li>Envio NF até: <span class="text-deadline">16/12/2025</span></li></ul></div></div>
+                    </div>
+
+                    <div class="d-flex gap-3 pt-3 border-top" id="baseButtons">
+                        <button class="btn btn-success btn-lg flex-grow-1 shadow-sm" onclick="openApproveModal()"><i class="fas fa-check-circle me-2"></i> Aprovar e Anexar Nota Fiscal</button>
+                        <button class="btn btn-outline-warning btn-lg flex-grow-1" onclick="openRevModal()"><i class="fas fa-undo me-2"></i> Solicitar Revisão</button>
+                    </div>
+
+                    <div id="finalMsg" class="alert alert-success mt-4 shadow-sm border-0 d-none text-center py-4">
+                        <h4 class="alert-heading"><i class="fas fa-check-circle fa-2x mb-2 text-success"></i><br>Processo Finalizado!</h4>
+                    </div>
+
                 </div>
             </div>
         </div>
 
         <div id="view-fiscal" class="hidden">
-            <div class="d-flex align-items-center mb-4">
-                <button class="btn btn-outline-secondary btn-sm me-3" onclick="showList()"><i class="fas fa-arrow-left"></i> Voltar</button>
-                <h4 class="text-secondary mb-0"><i class="fas fa-file-invoice"></i> Central de Notas Fiscais <small class="text-muted">| Download</small></h4>
-            </div>
-
+            <div class="d-flex align-items-center mb-4"><button class="btn btn-light border shadow-sm btn-sm me-3" onclick="showList()"><i class="fas fa-arrow-left"></i> Voltar</button><h4 class="mb-0 text-dark">Central de Notas Fiscais</h4></div>
+            
             <div class="row mb-4">
-                <div class="col-md-6">
-                    <div class="kpi-box" style="border-left-color: #198754;">
-                        <h3 id="fiscal-count">0</h3>
-                        <span>Notas Disponíveis</span>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="kpi-box" style="border-left-color: #0d6efd;">
-                        <h3 id="fiscal-value">R$ 0,00</h3>
-                        <span>Valor Total Autorizado</span>
-                    </div>
-                </div>
+                <div class="col-md-6"><div class="kpi-box" style="border-left-color: #198754;"><h3 id="fiscal-count">0</h3><span>Notas Disponíveis</span></div></div>
+                <div class="col-md-6"><div class="kpi-box" style="border-left-color: #0d6efd;"><h3 id="fiscal-value">R$ 0,00</h3><span>Valor Total Autorizado</span></div></div>
             </div>
 
-            <div class="card">
-                <div class="card-header bg-white">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <strong><i class="fas fa-list"></i> Notas Fiscais das Bases (Finalizadas)</strong>
-                        <button class="btn btn-sm btn-outline-secondary" onclick="renderFiscalTable()"><i class="fas fa-sync"></i> Atualizar</button>
-                    </div>
-                </div>
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3"><span class="fw-bold"><i class="fas fa-list"></i> Notas Fiscais Finalizadas</span> <button class="btn btn-sm btn-light border float-end" onclick="renderFiscalTable()"><i class="fas fa-sync"></i></button></div>
                 <div class="card-body p-0">
-                    <table class="table table-striped table-hover mb-0 align-middle">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Base</th>
-                                <th>Competência</th>
-                                <th>Valor (R$)</th>
-                                <th>Data Upload</th>
-                                <th>Status Download</th>
-                                <th class="text-end">Ações</th>
-                            </tr>
-                        </thead>
-                        <tbody id="fiscalTableBody">
-                            </tbody>
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="table-light"><tr><th class="ps-3">Base</th><th>Competência</th><th>Valor</th><th>Data Upload</th><th>Status</th><th class="text-end pe-3">Ações</th></tr></thead>
+                        <tbody id="fiscalTableBody"></tbody>
                     </table>
                 </div>
             </div>
-            <div class="mt-3 text-muted small"><i class="fas fa-info-circle"></i> O Log de download é registrado automaticamente ao clicar no botão.</div>
         </div>
 
     </div>
 </div>
 
-<div class="modal fade" id="modalRev" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Solicitar Revisão</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><textarea id="revReason" class="form-control" rows="3" placeholder="Descreva o motivo..."></textarea></div><div class="modal-footer"><button class="btn btn-danger" onclick="confirmRev()">Enviar</button></div></div></div></div>
-<div class="modal fade" id="modalApprove" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Anexar Nota Fiscal</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="file" class="form-control"></div><div class="modal-footer"><button class="btn btn-success" onclick="confirmApprove()">Finalizar</button></div></div></div></div>
-<div class="modal fade" id="modalLog" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Histórico de Downloads</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ul class="list-group list-group-flush" id="logList"></ul></div></div></div></div>
+<div class="modal fade" id="modalRev" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header border-0"><h5 class="modal-title fw-bold">Solicitar Revisão</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><textarea id="revReason" class="form-control bg-light" rows="3" placeholder="Motivo..."></textarea></div><div class="modal-footer border-0"><button class="btn btn-danger px-4" onclick="confirmRev()">Enviar</button></div></div></div></div>
+<div class="modal fade" id="modalApprove" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header border-0"><h5 class="modal-title fw-bold text-success">Anexar NF</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body text-center py-4"><input type="file" class="form-control"></div><div class="modal-footer border-0"><button class="btn btn-success px-4" onclick="confirmApprove()">Finalizar</button></div></div></div></div>
+<div class="modal fade" id="modalLog" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">Histórico</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><ul class="list-group list-group-flush" id="logList"></ul></div></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
 <script>
-    // --- DADOS ---
+    // CONFIGURAÇÃO DE STATUS (ORDEM SOLICITADA)
+    // 1. Próximo de Vencer, 2. Pendente, 3. Revisão, 4. Aguardando Base, 5. Finalizado
     const statusConfig = {
         "Próximo de Vencer":  { css: "st-vencer", priority: 1, step: "pendente" },
-        "Revisão Solicitada": { css: "st-revisao", priority: 2, step: "revisao" },
-        "Pendente":           { css: "st-pendente", priority: 3, step: "pendente" },
+        "Pendente":           { css: "st-pendente", priority: 2, step: "pendente" },
+        "Revisão Solicitada": { css: "st-revisao", priority: 3, step: "revisao" },
         "Aguardando Base":    { css: "st-base", priority: 4, step: "base" },
         "Finalizado":         { css: "st-ok", priority: 5, step: "final" }
     };
@@ -258,13 +342,10 @@
     let basesData = [
         { id: 1, name: "BASE ARACAJU GC LOG", resp: "Carlos", city: "Aracaju/SE", status: "Revisão Solicitada", hasNF: false, nfValue: 0, logs: [] },
         { id: 2, name: "BASE ARACATUBA REIS", resp: "Ana", city: "Araçatuba/SP", status: "Aguardando Base", hasNF: false, nfValue: 0, logs: [] },
-        { id: 3, name: "BASE CASCAVEL JPS", resp: "Roberto", city: "Cascavel/PR", status: "Próximo de Vencer", hasNF: false, nfValue: 0, logs: [] },
-        { id: 4, name: "BASE FLORIANOPOLIS", resp: "Fernanda", city: "Floripa/SC", status: "Pendente", hasNF: false, nfValue: 0, logs: [] },
-        // Simulando bases JÁ FINALIZADAS para a tela Fiscal
-        { id: 5, name: "BASE ILHEUS MB", resp: "Marcos", city: "Ilhéus/BA", status: "Finalizado", hasNF: true, nfValue: 5245.00, uploadDate: "10/12/2025", logs: [] }, 
-        { id: 6, name: "BASE JOAO PESSOA", resp: "Pedro", city: "João Pessoa/PB", status: "Finalizado", hasNF: true, nfValue: 3100.50, uploadDate: "11/12/2025", logs: [{user: "Fiscal Ana", time: "11/12/2025 14:30"}] }, // Com log prévio
-        { id: 7, name: "BASE JUIZ DE FORA", resp: "Lucia", city: "JF/MG", status: "Pendente", hasNF: false, nfValue: 0, logs: [] },
-        { id: 8, name: "BASE MANAUS AC", resp: "Sônia", city: "Manaus/AM", status: "Aguardando Base", hasNF: false, nfValue: 0, logs: [] }
+        { id: 3, name: "BASE BRASILIA FLX", resp: "Roberto", city: "Brasília/DF", status: "Pendente", hasNF: false, nfValue: 0, logs: [] },
+        { id: 4, name: "BASE ILHEUS MB", resp: "Marcos", city: "Ilhéus/BA", status: "Finalizado", hasNF: true, nfValue: 7536.20, uploadDate: "10/12/2025", logs: [{user: "Fiscal Ana", time: "11/12/2025 10:00"}] },
+        { id: 5, name: "BASE JOAO PESSOA", resp: "Pedro", city: "João Pessoa/PB", status: "Finalizado", hasNF: true, nfValue: 3200.50, uploadDate: "11/12/2025", logs: [] },
+        { id: 6, name: "BASE CASCAVEL JPS", resp: "Julia", city: "Cascavel/PR", status: "Próximo de Vencer", hasNF: false, nfValue: 0, logs: [] }
     ];
 
     const billingData = [
@@ -275,56 +356,35 @@
     ];
 
     let currentBaseId = null;
-    let currentBaseStatus = "";
 
-    function init() { renderList(); updateDashboardKPIs(); }
-
-    // --- NAVEGAÇÃO ---
-    function hideAll() {
-        document.getElementById('view-list').classList.add('hidden');
-        document.getElementById('view-detail').classList.add('hidden');
-        document.getElementById('view-fiscal').classList.add('hidden');
-    }
-
-    function showList() { hideAll(); document.getElementById('view-list').classList.remove('hidden'); renderList(); updateDashboardKPIs(); }
+    function init() { renderList(); updateKPIs(); }
     
-    function showFiscal() { 
-        hideAll(); 
-        document.getElementById('view-fiscal').classList.remove('hidden');
-        renderFiscalTable();
-    }
+    function hideAll() { document.getElementById('view-list').classList.add('hidden'); document.getElementById('view-detail').classList.add('hidden'); document.getElementById('view-fiscal').classList.add('hidden'); }
+    function showList() { hideAll(); document.getElementById('view-list').classList.remove('hidden'); renderList(); updateKPIs(); }
+    function showFiscal() { hideAll(); document.getElementById('view-fiscal').classList.remove('hidden'); renderFiscalTable(); }
 
-    // --- LÓGICA DO DASHBOARD ---
-    function updateDashboardKPIs() {
+    function updateKPIs() {
         document.getElementById('kpi-total').innerText = basesData.length;
         document.getElementById('kpi-pendente').innerText = basesData.filter(b => b.status === "Pendente" || b.status === "Próximo de Vencer").length;
-        document.getElementById('kpi-enviado').innerText = basesData.filter(b => b.status === "Aguardando Base" || b.status === "Revisão Solicitada").length;
+        document.getElementById('kpi-enviado').innerText = basesData.filter(b => b.status === "Aguardando Base").length;
         document.getElementById('kpi-finalizado').innerText = basesData.filter(b => b.status === "Finalizado").length;
     }
 
     function renderList() {
-        const tbody = document.getElementById('basesTableBody');
-        tbody.innerHTML = '';
+        const tbody = document.getElementById('basesTableBody'); tbody.innerHTML = '';
+        // ORDENAÇÃO
         basesData.sort((a, b) => statusConfig[a.status].priority - statusConfig[b.status].priority);
+
         basesData.forEach(base => {
             let conf = statusConfig[base.status];
-            tbody.innerHTML += `
-                <tr>
-                    <td class="fw-bold">${base.name}</td><td>${base.resp}</td><td>${base.city}</td>
-                    <td class="text-center"><span class="status-badge ${conf.css}">${base.status}</span></td>
-                    <td class="text-end"><button class="btn btn-sm btn-outline-primary" onclick="openBase(${base.id}, '${base.name}', '${base.status}')"><i class="fas fa-edit"></i> Gerenciar</button></td>
-                </tr>`;
+            tbody.innerHTML += `<tr><td class="fw-bold text-dark ps-3">${base.name}</td><td>${base.resp}</td><td>${base.city}</td><td class="text-center"><span class="status-badge ${conf.css}">${base.status}</span></td><td class="text-end pe-3"><button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="openBase(${base.id}, '${base.name}', '${base.status}')">Gerenciar</button></td></tr>`;
         });
     }
 
-    // --- LÓGICA DO DETALHE DA BASE ---
     function openBase(id, name, status) {
-        currentBaseId = id;
-        currentBaseStatus = status;
-        hideAll();
-        document.getElementById('view-detail').classList.remove('hidden');
-        
+        currentBaseId = id; hideAll(); document.getElementById('view-detail').classList.remove('hidden');
         document.getElementById('detailTitle').innerText = name;
+        document.getElementById('reportBaseName').innerText = name; 
         document.getElementById('paramBaseName').value = name;
         
         renderBilling();
@@ -332,162 +392,124 @@
         document.getElementById('revNoteInternal').classList.add('d-none');
         
         if(status === "Revisão Solicitada") {
-            document.getElementById('revTextInternal').innerText = "OBSERVAÇÃO DA BASE: Divergência de contagem.";
+            document.getElementById('revTextInternal').innerText = "Divergência nos pallets apontada pela base.";
             new bootstrap.Tab(document.querySelector('#tab-interno-btn')).show();
+            document.getElementById('revNoteInternal').classList.remove('d-none');
         } else {
             new bootstrap.Tab(document.querySelector('#tab-param-btn')).show();
         }
     }
 
+    function renderBilling() {
+        const tbody = document.getElementById('billingBody'); tbody.innerHTML = '';
+        let totalVal = 0; let totalPallets = 0;
+        billingData.forEach(d => {
+            let tot = d.pallets * d.valor; totalVal += tot; totalPallets += d.pallets;
+            tbody.innerHTML += `<tr><td>${d.cliente}</td><td>${d.pallets}</td><td>R$ ${d.valor}</td><td>R$ ${tot.toFixed(2)}</td></tr>`;
+        });
+        document.getElementById('kpiValue').innerText = 'R$ ' + totalVal.toLocaleString('pt-BR');
+        document.getElementById('kpiPallets').innerText = totalPallets + ' Pallets';
+    }
+
     function updateTimeline(status) {
         document.querySelectorAll('.timeline-step').forEach(el => el.className = 'timeline-step');
-        const stepMap = { "Pendente": 1, "Próximo de Vencer": 1, "Aguardando Base": 2, "Revisão Solicitada": 3, "Finalizado": 4 };
-        let currentStep = stepMap[status] || 1;
-
-        if(status === "Revisão Solicitada") {
-            document.getElementById('step-pendente').classList.add('done');
-            document.getElementById('step-base').classList.add('done');
-            document.getElementById('step-revisao').classList.add('warning', 'active');
-        } else {
-            if(currentStep >= 1) document.getElementById('step-pendente').classList.add(currentStep > 1 ? 'done' : 'active');
-            if(currentStep >= 2) document.getElementById('step-base').classList.add(currentStep > 2 ? 'done' : 'active');
-            if(currentStep >= 4) document.getElementById('step-final').classList.add('done');
-        }
+        if(status === "Revisão Solicitada") { document.getElementById('step-revisao').classList.add('warning', 'active'); }
+        else if (status === "Finalizado") { document.getElementById('step-final').classList.add('done'); document.getElementById('step-pendente').classList.add('done'); }
+        else if (status === "Aguardando Base") { document.getElementById('step-base').classList.add('active'); document.getElementById('step-pendente').classList.add('done'); }
+        else { document.getElementById('step-pendente').classList.add('active'); }
     }
 
-    // --- AÇÕES DE FLUXO ---
-    function sendToBase() {
-        if(confirm("Enviar para Base?")) { updateGlobalStatus("Aguardando Base"); alert('Enviado!'); new bootstrap.Tab(document.querySelector('#tab-base-btn')).show(); }
-    }
-    function confirmRev() {
-        updateGlobalStatus("Revisão Solicitada");
-        bootstrap.Modal.getInstance(document.getElementById('modalRev')).hide();
-        alert('Revisão solicitada!');
-        new bootstrap.Tab(document.querySelector('#tab-interno-btn')).show();
-    }
-    function confirmApprove() {
-        // Ao finalizar, marca que tem NF para aparecer no Fiscal
-        const idx = basesData.findIndex(b => b.id === currentBaseId);
-        if(idx >= 0) {
-            basesData[idx].status = "Finalizado";
-            basesData[idx].hasNF = true;
-            basesData[idx].nfValue = 5245.00; // Valor fictício da simulação
+    function sendToBase() { updateStatus("Aguardando Base"); alert('Enviado!'); new bootstrap.Tab(document.querySelector('#tab-base-btn')).show(); }
+    function confirmRev() { updateStatus("Revisão Solicitada"); bootstrap.Modal.getInstance(document.getElementById('modalRev')).hide(); alert('Revisão enviada!'); showList(); }
+    function confirmApprove() { 
+        let idx = basesData.findIndex(b => b.id === currentBaseId);
+        if(idx >= 0) { 
+            basesData[idx].hasNF = true; 
+            basesData[idx].nfValue = 7536.20; 
             basesData[idx].uploadDate = new Date().toLocaleDateString('pt-BR');
         }
-        updateTimeline("Finalizado");
-        bootstrap.Modal.getInstance(document.getElementById('modalApprove')).hide();
+        updateStatus("Finalizado"); 
+        bootstrap.Modal.getInstance(document.getElementById('modalApprove')).hide(); 
         document.getElementById('baseButtons').classList.add('d-none');
         document.getElementById('finalMsg').classList.remove('d-none');
     }
 
-    function updateGlobalStatus(newStatus) {
-        const idx = basesData.findIndex(b => b.id === currentBaseId);
-        if(idx >= 0) { basesData[idx].status = newStatus; currentBaseStatus = newStatus; updateTimeline(newStatus); }
+    function updateStatus(newSt) {
+        let idx = basesData.findIndex(b => b.id === currentBaseId);
+        if(idx >= 0) basesData[idx].status = newSt;
+        updateTimeline(newSt);
     }
 
-    function renderBilling() {
-        const tbInt = document.getElementById('billingBody'); const tbBase = document.getElementById('baseViewBody');
-        tbInt.innerHTML = ''; tbBase.innerHTML = ''; let tot = 0;
-        billingData.forEach(d => { let v = d.pallets * d.valor; tot += v; let row = `<tr><td>${d.cliente}</td><td>${d.pallets}</td><td>R$ ${d.valor}</td><td>R$ ${v}</td></tr>`; tbInt.innerHTML += row; tbBase.innerHTML += row; });
-        document.getElementById('baseTotalDisplay').innerText = 'R$ ' + tot.toLocaleString('pt-BR');
-    }
-    
-    // --- LÓGICA DA TELA FISCAL ---
     function renderFiscalTable() {
-        const tbody = document.getElementById('fiscalTableBody');
-        tbody.innerHTML = '';
+        const tbody = document.getElementById('fiscalTableBody'); tbody.innerHTML = '';
+        let list = basesData.filter(b => b.hasNF);
         
-        // Filtra apenas as que tem NF (Finalizadas)
-        const fiscalItems = basesData.filter(b => b.hasNF);
-        
-        // Atualiza KPIs do Fiscal
-        document.getElementById('fiscal-count').innerText = fiscalItems.length;
-        const totalValue = fiscalItems.reduce((acc, curr) => acc + curr.nfValue, 0);
+        document.getElementById('fiscal-count').innerText = list.length;
+        const totalValue = list.reduce((acc, curr) => acc + curr.nfValue, 0);
         document.getElementById('fiscal-value').innerText = 'R$ ' + totalValue.toLocaleString('pt-BR');
 
-        if(fiscalItems.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted p-4">Nenhuma nota fiscal disponível para download no momento.</td></tr>';
-            return;
-        }
-
-        fiscalItems.forEach(item => {
-            const isDownloaded = item.logs.length > 0;
-            const rowClass = isDownloaded ? 'table-success' : ''; // Verde se já baixou
+        list.forEach(b => {
+            const isDownloaded = b.logs.length > 0;
+            const rowClass = isDownloaded ? 'table-success' : '';
+            const statusBadge = isDownloaded ? '<span class="badge bg-success"><i class="fas fa-check"></i> Baixado</span>' : '<span class="badge bg-warning text-dark">Pendente</span>';
             const btnClass = isDownloaded ? 'btn-secondary' : 'btn-success';
             const btnText = isDownloaded ? 'Baixar Novamente' : 'Baixar Nota';
-            const statusIcon = isDownloaded ? '<span class="badge bg-success"><i class="fas fa-check"></i> Baixado</span>' : '<span class="badge bg-warning text-dark">Pendente</span>';
-
+            
             tbody.innerHTML += `
                 <tr class="${rowClass}">
-                    <td class="fw-bold">${item.name}</td>
+                    <td class="ps-3 fw-bold">${b.name}</td>
                     <td>Dez/2025</td>
-                    <td>R$ ${item.nfValue.toLocaleString('pt-BR')}</td>
-                    <td>${item.uploadDate || '-'}</td>
-                    <td>${statusIcon}</td>
-                    <td class="text-end">
-                        <button class="btn btn-sm btn-info text-white" title="Ver Histórico" onclick="viewLog(${item.id})"><i class="fas fa-eye"></i></button>
-                        <button class="btn btn-sm ${btnClass}" onclick="downloadNF(${item.id})"><i class="fas fa-download"></i> ${btnText}</button>
+                    <td>R$ ${b.nfValue.toLocaleString('pt-BR')}</td>
+                    <td>${b.uploadDate}</td>
+                    <td>${statusBadge}</td>
+                    <td class="text-end pe-3">
+                        <button class="btn btn-sm btn-info text-white me-1" onclick="viewLog(${b.id})"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-sm ${btnClass}" onclick="downloadNF(${b.id})"><i class="fas fa-download me-1"></i> ${btnText}</button>
                     </td>
-                </tr>
-            `;
+                </tr>`;
         });
     }
 
-    // Ação de Download com LOG
     function downloadNF(id) {
-        // Simula Download
-        alert('Download do arquivo XML/PDF iniciado...');
-        
-        // Registra LOG
+        alert('Download iniciado...');
         const idx = basesData.findIndex(b => b.id === id);
         if(idx >= 0) {
-            const now = new Date();
-            const logEntry = {
-                user: "Usuário Fiscal",
-                time: now.toLocaleDateString() + ' ' + now.toLocaleTimeString()
-            };
-            basesData[idx].logs.push(logEntry);
-            renderFiscalTable(); // Re-renderiza para atualizar status visual
+            basesData[idx].logs.push({user: "Fiscal User", time: new Date().toLocaleString()});
+            renderFiscalTable();
         }
     }
 
-    // Ver Log
     function viewLog(id) {
         const item = basesData.find(b => b.id === id);
-        const list = document.getElementById('logList');
-        list.innerHTML = '';
-
-        if(!item.logs || item.logs.length === 0) {
-            list.innerHTML = '<li class="list-group-item text-muted">Nenhum download registrado ainda.</li>';
-        } else {
-            item.logs.forEach(log => {
-                list.innerHTML += `<li class="list-group-item d-flex justify-content-between"><span><i class="fas fa-user"></i> ${log.user}</span> <span class="text-muted small">${log.time}</span></li>`;
-            });
-        }
+        const list = document.getElementById('logList'); list.innerHTML = '';
+        if(!item.logs.length) list.innerHTML = '<li class="list-group-item text-muted">Nenhum histórico.</li>';
+        else item.logs.forEach(l => list.innerHTML += `<li class="list-group-item">${l.user} - ${l.time}</li>`);
         new bootstrap.Modal(document.getElementById('modalLog')).show();
     }
 
-    // Utilitários
-    window.exportExcel = function() { alert('Download Excel iniciado...'); }
-    window.showRevDetailsIfActive = function() { if(currentBaseStatus === "Revisão Solicitada") document.getElementById('revNoteInternal').classList.remove('d-none'); }
-    function openRevModal() { new bootstrap.Modal(document.getElementById('modalRev')).show(); }
-    function openApproveModal() { new bootstrap.Modal(document.getElementById('modalApprove')).show(); }
     function filterTable() {
-        let textInput = document.getElementById("searchInput").value.toUpperCase();
+        let txt = document.getElementById("searchInput").value.toUpperCase();
         let statusFilter = document.getElementById("statusFilter").value;
         let tr = document.getElementById("basesTableBody").getElementsByTagName("tr");
+
         for (let i = 0; i < tr.length; i++) {
             let tdName = tr[i].getElementsByTagName("td")[0];
             let tdStatus = tr[i].getElementsByTagName("td")[3];
+            
             if (tdName && tdStatus) {
                 let nameVal = tdName.textContent || tdName.innerText;
                 let statusVal = tdStatus.textContent || tdStatus.innerText;
-                let matchText = nameVal.toUpperCase().indexOf(textInput) > -1;
+                
+                let matchText = nameVal.toUpperCase().indexOf(txt) > -1;
                 let matchStatus = statusFilter === "" || statusVal.indexOf(statusFilter) > -1;
+
                 tr[i].style.display = (matchText && matchStatus) ? "" : "none";
             }
         }
     }
+    
+    function showRevDetailsIfActive() { if(basesData.find(b=>b.id===currentBaseId).status === "Revisão Solicitada") alert("Motivo: Divergência apontada pela base."); }
+    window.exportExcel = function() { alert('Download Excel (3 Abas: Entrada, Saída, Saldo) iniciado...'); }
 
     init();
 </script>
